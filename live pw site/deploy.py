@@ -133,7 +133,7 @@ def main():
     # Each entry is (path, needle, want). want=False asserts the needle is GONE,
     # which is the only way to catch a removal that silently didn't ship — a
     # positive-only check passes happily against last week's code.
-    checks = [("/", "Peyton Woods", True), ("/odds", "roster rating", True),
+    checks = [("/", "Peyton Woods", True), ("/odds", "Playoff Odds", True),
               ("/trends", "Market Movers", True),
               ("/player/9509", "Consensus Value", True),
               ("/records", "All-Time Owner Ledger", True),

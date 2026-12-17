@@ -53,11 +53,6 @@
 
 {% block content %}
 <h1 class="mt-2 mb-1">Trending Players</h1>
-<p class="text-muted small mb-2">
-    The top {{ trends.add | length }} most added and dropped players across all of Sleeper
-    in the last 24 hours — tagged with whether they're available in
-    <strong>this league</strong>. Updates every 15 minutes.
-</p>
 
 <div class="filter-bar d-flex flex-wrap align-items-center gap-2 mb-2">
     <span class="text-muted small me-1">Position:</span>
@@ -130,13 +125,6 @@
 
 {% if not market_error %}
 <h2 class="h4 mt-4 mb-1">📈 Market Movers</h2>
-<p class="text-muted small mb-3">
-    What the wider fantasy market is buying and selling — not just who's being
-    added on waivers. Two independent clocks: FantasyCalc's <strong>30-day</strong>
-    trade-value change (slow, driven by actual trades) and KeepTradeCut's
-    <strong>7-day</strong> crowd swing (fast, driven by news). Values are in each
-    site's own units, so compare within a column, not across them.
-</p>
 
 <div class="row g-4">
     <div class="col-lg-6">
@@ -184,10 +172,6 @@
 {% if most_cut %}
 <div class="stat-card mt-4">
     <h3 class="h6 mb-1">✂️ Most Cuttable</h3>
-    <p class="text-muted small mb-3">
-        Highest share of KeepTradeCut voters who said <em>cut</em> when shown this
-        player against two others. Minimum 200 votes.
-    </p>
     <div class="trend-list">
     {% for p in most_cut %}
     <div class="trend-row" data-pos="{{ p.position }}" data-fa="{{ 0 if p.owner else 1 }}">

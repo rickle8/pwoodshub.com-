@@ -11,13 +11,6 @@
 .th-verdict { font-weight: 700; }
 </style>
 
-<p class="text-muted small mb-3">
-    Every {{ trade_history.year }} trade scored on what the players actually did
-    <em>afterwards</em>. <strong>Started</strong> is points they put in the new owner's
-    starting lineup — banked value. <strong>Rostered</strong> counts bench weeks too,
-    which judges the player rather than the lineup calls. Margins under 10 points are
-    called even.
-</p>
 
 {% for t in trade_history.graded %}
 <div class="th-card">

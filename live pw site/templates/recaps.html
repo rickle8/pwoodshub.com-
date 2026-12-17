@@ -143,20 +143,6 @@
 {% if week_eff %}
 <!-- Lineup efficiency for this week -->
 <h2 class="h4 mt-4">Week {{ week }} Lineup Efficiency</h2>
-<p class="text-muted small mb-2">
-    What each owner started against the most their roster could have scored that week.
-    <strong>Left on bench</strong> is the difference — points that were sitting there
-    the whole time.
-    {% if week_eff.league_efficiency %}
-    The league started {{ week_eff.league_efficiency }}% of what it could have,
-    leaving {{ "%.1f"|format(week_eff.left) }} points unplayed.
-    {% endif %}
-    {% if week_eff.perfect %}
-    Perfect lineups: {{ week_eff.perfect | join(', ') }}.
-    {% endif %}
-    Season-long numbers live on the
-    <a href="{{ url_for('year_view', year=year|int) }}#tab-efficiency">{{ year }} season page</a>.
-</p>
 <div class="table-responsive">
 <table class="table table-striped table-sm align-middle">
     <thead>

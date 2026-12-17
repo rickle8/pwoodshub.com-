@@ -14,11 +14,6 @@
 
 {% block content %}
 <h1 class="mt-2 mb-1">Trade History</h1>
-<p class="text-muted small mb-3">
-    Looking to make one? The <a href="/trade_finder">Trade Finder</a> suggests deals
-    that help both teams, and the <a href="/analyzer">Trade Analyzer</a> checks one
-    you have in mind.
-</p>
 
 <!-- ── Graded history ───────────────────────────────────────────────────── -->
 <h2 class="h5 mt-4 mb-1">📜 How Past Trades Worked Out</h2>
@@ -28,12 +23,6 @@
     2025 onward — and only trades made during a season that has been played.
 </p>
 {% else %}
-<p class="text-muted small mb-2">
-    Every trade scored on what the players actually did <em>afterwards</em>.
-    <strong>Started</strong> is points they put in the new owner's starting lineup —
-    banked value. <strong>Rostered</strong> counts bench weeks too, which judges the
-    player rather than the lineup calls. Margins under 10 points are called even.
-</p>
 
 {% if years | length > 1 %}
 <div class="mb-3">

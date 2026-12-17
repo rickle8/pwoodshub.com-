@@ -18,15 +18,6 @@
 </p>
 {% else %}
 
-<p class="text-muted small mb-3">
-    Every pick is scored by what the player produced <strong>for the owner who
-    drafted him</strong>, bench weeks included, so it grades the pick and not the
-    lineup calls. Each pick is compared with players <em>at the same position taken
-    around the same spot</em> ("par"). That way a 14th-rounder isn't punished for not
-    being a first-rounder, and quarterbacks don't all look like steals just because
-    they score the most points. Kickers and defenses aren't graded, since
-    everyone streams them.
-</p>
 {% if not review.complete %}
 <div class="alert alert-info small py-2">
     The {{ review.year }} season is still being played, so these grades will keep
@@ -45,10 +36,6 @@
 
 <div class="stat-card mb-4" style="height:auto">
     <h2 class="h5 mb-1">📝 Draft Grades</h2>
-    <p class="text-muted small mb-3">
-        Each owner's total points above or below par across every pick, graded on
-        a curve. "Hits" are picks that beat par.
-    </p>
     <div class="table-responsive">
     <table class="table table-sm align-middle mb-0">
         <thead><tr><th>Grade</th><th>Owner</th><th class="num">vs Par</th>
@@ -72,7 +59,6 @@
     <div class="col-lg-6">
         <div class="stat-card">
             <h2 class="h5 mb-1">💎 Biggest Steals</h2>
-            <p class="text-muted small mb-3">Most points above what their round returned.</p>
             <div class="table-responsive">
             <table class="table table-sm align-middle mb-0">
                 <thead><tr><th>Pick</th><th>Player</th><th>Owner</th>
@@ -102,11 +88,6 @@
     <div class="col-lg-6">
         <div class="stat-card">
             <h2 class="h5 mb-1">💀 Biggest Busts</h2>
-            <p class="text-muted small mb-3">
-                Rounds 1–8 only, since a late-round flier that misses costs nothing.
-                Players traded away who kept scoring aren't counted here; that shows
-                up in the trade grades instead.
-            </p>
             <div class="table-responsive">
             <table class="table table-sm align-middle mb-0">
                 <thead><tr><th>Pick</th><th>Player</th><th>Owner</th>
@@ -136,10 +117,6 @@
 
 <div class="stat-card mt-4" style="height:auto">
     <h2 class="h5 mb-1">Best Pick of Each Round</h2>
-    <p class="text-muted small mb-3">
-        "Round Avg" is what the average pick in that round returned, which shows
-        how much each round of the draft was really worth.
-    </p>
     <div class="table-responsive">
     <table class="table table-sm align-middle mb-0">
         <thead><tr><th class="num">Round</th><th class="num">Round Avg</th>

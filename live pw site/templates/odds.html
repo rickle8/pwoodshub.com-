@@ -26,58 +26,6 @@
     {% if playoffs %}Placement Odds{% else %}Playoff Odds{% endif %}{% if odds %} — {{ odds.year }}{% endif %}
 </h1>
 {% if odds %}
-<p class="text-muted small mb-3">
-    {{ "{:,}".format(odds.n_sims) }} simulations of
-    {% if playoffs %}
-        the playoff bracket.
-        <strong>The regular season is over</strong> — all {{ odds.reg_weeks }} weeks are in
-        and the {{ odds.playoff_teams }}-team field is set, so what's left is where
-        everyone finishes.
-        {% if odds.playoffs_started %}
-        Games already decided are locked in; only the ones still to be played get simulated.
-        {% endif %}
-    {% elif odds.weeks_played == 0 %}
-        the full {{ odds.reg_weeks }}-week regular season, before a single game has been played.
-    {% else %}
-        the {{ odds.games_left }} remaining regular-season game{{ 's' if odds.games_left != 1 }}
-        ({{ odds.weeks_played }} of {{ odds.reg_weeks }} weeks played,
-        {{ odds.weeks_left }} to go) plus the playoff bracket.
-    {% endif %}
-
-    {% if odds.has_ratings %}
-        {% if odds.weeks_played == 0 %}
-        With no games played yet, team strength is entirely each team's
-        <strong>roster rating</strong>
-        {%- else -%}
-        Team strength blends each team's own scores with its
-        <strong>roster rating</strong>
-        {%- endif %} — a consensus of
-        {{ odds.sources | join(', ') if odds.sources else 'public projections' }},
-        applied to the best lineup that roster can legally start and scaled so the
-        league averages 100.
-        {% if odds.weeks_played == 0 %}
-        Real results start replacing it the moment week 1 is scored.
-        {% elif playoffs %}
-        After a full season the rating is down to about {{ odds.prior_weight }}% of each
-        estimate — the rest is what these teams actually scored.
-        {% elif odds.prior_weight >= 20 %}
-        With {{ odds.weeks_played }} week{{ 's' if odds.weeks_played != 1 }} played it's
-        still about {{ odds.prior_weight }}% of the estimate; real results take over as
-        the weeks pile up.
-        {% else %}
-        After {{ odds.weeks_played }} weeks it's down to roughly {{ odds.prior_weight }}% of
-        the estimate — these are mostly real results now.
-        {% endif %}
-    {% else %}
-        Team strength comes from each team's actual scores so far, blended with the
-        league average.
-    {% endif %}
-
-    {% if not playoffs %}
-    Top {{ odds.playoff_teams }} make the playoffs.
-    {% endif %}
-    Recomputed every 30 minutes.
-</p>
 {% endif %}
 
 {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
@@ -136,14 +84,6 @@
     </tbody>
 </table>
 </div>
-<p class="text-muted small">
-    {% if playoffs %}
-    Avg Finish counts the whole league 1–12, consolation bracket included —
-    there's still a last place to avoid.
-    {% else %}
-    Last place matters: loser bracket, first pick, and eternal shame are all on the line.
-    {% endif %}
-</p>
 {% endif %}
 
 <a href="/scoreboard" class="btn btn-outline-primary mt-3">← This Week</a>

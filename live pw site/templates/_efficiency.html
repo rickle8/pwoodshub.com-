@@ -17,14 +17,6 @@
            font-variant-numeric: tabular-nums; flex-shrink: 0; }
 </style>
 
-<p class="text-muted small mb-3">
-    What each team scored versus the best lineup it <em>could</em> have started
-    from the players already on its roster, weeks 1–{{ efficiency.weeks }}. Hindsight is
-    perfect and nobody hits 100%, but the gap is points you already owned and left
-    on the bench. The league as a whole managed
-    <strong>{{ efficiency.league_efficiency }}%</strong>.
-    Week-by-week numbers appear in that week's <a href="/recaps">recap</a>.
-</p>
 
 <div class="table-responsive mb-4">
 <table class="table table-striped align-middle">
@@ -66,7 +58,6 @@
     <div class="col-lg-6">
         <div class="stat-card">
             <h3 class="h5 mb-1">😤 Worst Weeks</h3>
-            <p class="text-muted small mb-3">Most points left on the bench in a single week.</p>
             {% for r in efficiency.rows | sort(attribute='worst_left', reverse=true) %}
             {% if r.worst_left %}
             <div class="sit-row">
@@ -83,10 +74,6 @@
     <div class="col-lg-6">
         <div class="stat-card">
             <h3 class="h5 mb-1">🪑 Biggest Benchings</h3>
-            <p class="text-muted small mb-3">
-                Highest-scoring players left on the bench when a slot they were
-                eligible for went to someone worse.
-            </p>
             {% for s in efficiency.worst_sits %}
             <div class="sit-row">
                 <span class="text-muted small">Wk {{ s.week }}</span>
