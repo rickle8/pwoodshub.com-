@@ -69,6 +69,11 @@ smoke test.
   When the owner pastes new rankings, add a post (`week`, `title`, `author`,
   `date`, `entries` of `owner` + nickname `name` + `blurb`, keeping their wording)
   and deploy. Record/PF/PA and the movement arrows are computed at `/rankings`.
+- A power-rankings post can also be a slide deck (Grant's Pokémon playoff
+  rankings, 2026): `slides` (images under `static/rankings/<season-label>/`,
+  rendered with `pdftoppm -scale-to-x 1280 -jpeg`), `intro`, `divisions`, and
+  `entries` with `pokemon`. `deploy.py` uploads `static/rankings/` images only
+  when the server doesn't have them yet.
 - `push.py`: web push alerts for new league notes. `static/sw.js` is the
   service worker for the home-screen app. Bump its `VERSION` when you change it.
 - Slow shared results (player values board, playoff odds, trade finder,

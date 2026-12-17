@@ -13,6 +13,7 @@ Uploads the app files, reloads the web app, restarts the always-on task (it
 imports sleeper_common, so a code change there needs a restart), then checks the
 live site actually came back up.
 """
+import json
 import os
 import sys
 import time
@@ -76,11 +77,34 @@ def upload(rel):
     return code, len(body)
 
 
+def _assets_to_send():
+    """Images under static/rankings/ that the server doesn't have yet.
+
+    Slide decks are big and never change once posted, so they're sent once,
+    not on every deploy.
+    """
+    local = []
+    root = os.path.join(SRC, "static", "rankings")
+    for dirpath, _, names in os.walk(root):
+        for n in names:
+            local.append(os.path.relpath(os.path.join(dirpath, n), SRC).replace(os.sep, "/"))
+    if not local:
+        return []
+    try:
+        q = urllib.parse.quote(f"{REMOTE_DIR}/static/rankings/")
+        _, body = api("GET", f"/api/v0/user/{USER}/files/tree/?path={q}", timeout=60)
+        have = {p.split(REMOTE_DIR + "/", 1)[1] for p in json.loads(body)}
+    except Exception:
+        have = set()
+    return sorted(f for f in local if f not in have)
+
+
 def main():
     try:
         code, _ = api("GET", f"/api/v0/user/{USER}/cpu/", timeout=30)
     except urllib.error.HTTPError as e:
         sys.exit(f"Auth check failed ({e.code}). Is PA_TOKEN current and not revoked?")
+    FILES.extend(_assets_to_send())
     print(f"Authenticated as {USER}.  Uploading {len(FILES)} files to '{REMOTE_DIR}'\n")
 
     missing = [f for f in FILES if not os.path.exists(os.path.join(SRC, f.replace("/", os.sep)))]
@@ -142,7 +166,8 @@ def main():
               ("/trades", "Trade History", True),
               ("/keepers", "Keeper Planner", True),
               ("/draft_review", "Draft Grades", True),
-              ("/rankings", "Power Rankings", True),
+              ("/rankings", "Pok\u00e9mon Playoff", True),
+              ("/static/rankings/2026-playoffs/slide-21.jpg", "", True),
               ("/robots.txt", "Disallow", True),
               ("/head_to_head", "h2h-row", True),
               ("/api/warm", "odds", True),

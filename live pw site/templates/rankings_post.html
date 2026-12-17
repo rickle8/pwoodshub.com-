@@ -26,6 +26,12 @@
                 color: var(--bs-secondary-color); font-weight: 700; }
 .pr-blurb p { margin: 0 0 .7em; line-height: 1.55; }
 .pr-blurb p:last-child { margin-bottom: 0; }
+.pr-slides { display: grid; gap: 10px; }
+.pr-slides img { width: 100%; height: auto; display: block; border-radius: 8px;
+                 box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #fff; }
+.pr-poke { font-size: .72em; font-weight: 600; color: var(--bs-secondary-color); }
+.pr-text summary { list-style: none; }
+.pr-text summary::-webkit-details-marker { display: none; }
 {% endblock %}
 
 {% block content %}
@@ -42,11 +48,37 @@
 
 {% if post.others | length > 1 %}
 <div class="pr-weeks">
-    {% for w in post.others %}
+    {% for w, label in post.others %}
     <a href="{{ url_for('rankings_view', year=post.year|int, week=w) }}"
-       class="btn btn-sm {{ 'btn-primary' if w == post.week else 'btn-outline-secondary' }}">Week {{ w }}</a>
+       class="btn btn-sm {{ 'btn-primary' if w == post.week else 'btn-outline-secondary' }}">{{ label }}</a>
     {% endfor %}
 </div>
+{% endif %}
+
+{% if post.slides %}
+<div class="pr-slides mb-3">
+    {% for s in post.slides %}
+    <a href="{{ url_for('static', filename=s) }}" target="_blank" rel="noopener">
+        <img src="{{ url_for('static', filename=s) }}" alt="Slide {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
+    </a>
+    {% endfor %}
+</div>
+<details class="pr-text mb-3">
+<summary class="btn btn-outline-secondary btn-sm">Read as text</summary>
+<div class="mt-3">
+{% for p in post.intro %}<p>{{ p }}</p>{% endfor %}
+{% for d in post.divisions %}
+<div class="pr-card">
+    <div class="pr-top">
+        <div class="pr-rank">{{ d.grade }}</div>
+        <div class="pr-who">
+            <div class="pr-name">{{ d.name }}</div>
+            <div class="pr-team">Division winner: {{ d.winner }} · "{{ d.quip }}"</div>
+        </div>
+    </div>
+    <div class="pr-blurb mt-2">{% for p in d.text.split('\n\n') %}<p>{{ p }}</p>{% endfor %}</div>
+</div>
+{% endfor %}
 {% endif %}
 
 {% for r in post.rows %}
@@ -54,7 +86,7 @@
     <div class="pr-top">
         <div class="pr-rank">{{ r.rank }}</div>
         <div class="pr-who">
-            <div class="pr-name">{{ r.name }}</div>
+            <div class="pr-name">{{ r.name }}{% if r.pokemon %} <span class="pr-poke">{{ r.pokemon }}</span>{% endif %}</div>
             <div class="pr-team"><a href="{{ url_for('owner_profile', owner_name=r.owner) }}">{{ r.owner }}</a>{% if r.team %} · {{ r.team }}{% endif %}</div>
         </div>
         {% if r.move is none %}
@@ -77,5 +109,6 @@
     </div>
 </div>
 {% endfor %}
+{% if post.slides %}</div></details>{% endif %}
 {% endif %}
 {% endblock %}
