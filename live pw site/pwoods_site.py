@@ -2631,11 +2631,18 @@ def ranking_post(year, week=None):
             "pf": round(st["pf"], 2), "pa": round(st["pa"], 2),
             "move": (prev[e["owner"]] - i) if e["owner"] in prev else None,
             "paragraphs": [p.strip() for p in e.get("blurb", "").split("\n\n") if p.strip()],
+            "pokemon": e.get("pokemon"),
         })
     return {"year": str(year), "week": post["week"], "title": post.get("title"),
             "author": post.get("author"), "date": post.get("date"), "rows": rows,
             "prev_title": earlier[-1].get("title") if earlier else None,
-            "others": [p["week"] for p in posts if p.get("entries")]}
+            # Posts made as a slide deck keep their slides; the cards below
+            # them are the same words, readable on a phone.
+            "slides": post.get("slides") or [],
+            "intro": [p.strip() for p in (post.get("intro") or "").split("\n\n") if p.strip()],
+            "divisions": post.get("divisions") or [],
+            "others": [(p["week"], p.get("label") or f"Week {p['week']}")
+                       for p in posts if p.get("entries")]}
 
 
 @app.route('/rankings')
