@@ -13,11 +13,6 @@ h2[id] { scroll-margin-top: 60px; }
 
 {% block content %}
 <h1 class="mt-2 mb-1">League Records</h1>
-<p class="text-muted">
-    Every regular-season game played from {{ min_year }} through {{ max_year }}.
-    Playoff results are folded into the season finishes below but excluded from the
-    weekly leaderboards, so a championship-week blowout can't crowd out the regular season.
-</p>
 
 <div class="rec-jump d-flex flex-wrap gap-2 mb-4">
     <a href="#roll"      class="btn btn-sm btn-outline-primary">🏆 Roll of Honor</a>
@@ -34,10 +29,6 @@ h2[id] { scroll-margin-top: 60px; }
 
 <!-- ── Roll of honor ──────────────────────────────────────────────────────── -->
 <h2 id="roll" class="mt-4">Roll of Honor</h2>
-<p class="text-muted small">
-    Every completed season. <strong>Best Record</strong> is the regular-season leader,
-    which is frequently not the owner who took the trophy home.
-</p>
 <p class="scroll-hint">← swipe the table sideways for the rest of the columns</p>
 <div class="table-responsive">
 <table class="table table-striped table-sm align-middle">
@@ -79,11 +70,6 @@ h2[id] { scroll-margin-top: 60px; }
 
 <!-- ── All-time owner ledger ──────────────────────────────────────────────── -->
 <h2 id="ledger" class="mt-5">All-Time Owner Ledger</h2>
-<p class="text-muted small">
-    Career totals for everyone who has ever managed a team here, retired owners included.
-    Sorted by titles, then win percentage — click any column header to re-sort.
-    Ties count as half a win in the percentage.
-</p>
 <p class="scroll-hint">← swipe the table sideways for the rest of the columns</p>
 <div class="table-responsive">
 <table class="table table-striped table-sm align-middle" id="ledgerTable">
@@ -323,7 +309,6 @@ h2[id] { scroll-margin-top: 60px; }
 
 <!-- ── Streaks ────────────────────────────────────────────────────────────── -->
 <h2 id="streaks" class="mt-5 h3">All-Time Streaks</h2>
-<p class="text-muted small">Longest win, loss, and tie streaks across all regular seasons combined. Click a column header to sort.</p>
 <div class="table-responsive">
 <table class="table table-striped" id="streaksTable">
     <thead>

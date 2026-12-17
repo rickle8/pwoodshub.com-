@@ -103,12 +103,6 @@
     <button type="button" data-view="leaders">Leaders</button>
 </div>
 <div id="lwBody"></div>
-<p class="lw-note mt-3">
-    Projections blend Rotowire and ESPN weekly projections (half PPR). The live
-    projection is points scored so far plus each starter's projection for the part of
-    his game still to play. Win odds come from those live projections and shrink
-    toward 0 or 100 as games finish. Refreshes every minute.
-</p>
 {% endif %}
 <script type="application/json" id="lwData">{{ board | tojson }}</script>
 {% endblock %}
@@ -223,8 +217,6 @@
             `<button type="button" data-pos="${p}" class="${p === pos ? 'on' : ''}">${p}</button>`).join('');
         const anyLive = rows.some(r => r.state !== 'pre');
         return `<div class="lw-pos">${pills}</div>
-            <p class="lw-note mb-2">This week's ${pos} rankings by blended projection, with who has each player.
-               <span class="lw-fa">Free agent</span> means nobody in the league does.</p>
             <table class="lw-table"><thead><tr><th>#</th><th>Player</th><th>Team</th>
                 <th class="r">Proj</th>${anyLive ? '<th class="r">Pts</th>' : ''}</tr></thead><tbody>
             ${rows.map(r => `<tr>

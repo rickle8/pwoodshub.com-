@@ -48,9 +48,6 @@
         ({{ current.team.wins }}-{{ current.team.losses }}-{{ current.team.ties }}, {{ current.year }})</small>
 </h2>
 {% if current.keepers %}
-<p class="text-muted small mb-2">
-    <span class="badge keeper-badge">Keeper</span> = kept from last season's roster in this year's draft.
-</p>
 {% endif %}
 <div class="stat-card mb-4">
     <div class="row">
@@ -94,10 +91,6 @@
 
 <!-- Luck Index -->
 <h2 class="mt-4">Luck Index</h2>
-<p class="text-muted">
-    A <strong>lucky win</strong> is when you scored in the bottom half of the league that week but still won.
-    An <strong>unlucky loss</strong> is when you scored in the top half but still lost.
-</p>
 <div class="row g-3 mb-4">
     <div class="col-4">
         <div class="stat-card text-center">
@@ -175,7 +168,6 @@
 <!-- Transaction Stats (Sleeper seasons only) -->
 {% if txn_stats %}
 <h2 class="mt-4">Transaction Activity</h2>
-<p class="text-muted small">Based on {{ txn_stats.seasons_with_data }} Sleeper season(s) with transaction data.</p>
 <div class="row g-3 mb-3">
     <div class="col-6 col-md-3">
         <div class="stat-card text-center">

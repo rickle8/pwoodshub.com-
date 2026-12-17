@@ -37,7 +37,6 @@
     <h1 class="mt-2 mb-1">{{ post.title }}</h1>
     <div class="pr-byline">
         {{ post.year }} season{% if post.author %} · by {{ post.author }}{% endif %}{% if post.date %} · {{ post.date }}{% endif %}
-        {% if post.prev_title %}<br>Arrows show movement since the {{ post.prev_title }}.{% endif %}
     </div>
 </div>
 

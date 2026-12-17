@@ -192,20 +192,6 @@ tfoot.totals-row td { border-top: 2px solid var(--bs-border-color); font-weight:
     </div>
     {% endif %}
 
-    <p class="text-muted small mb-0">
-        {% if market.sources | length < 2 %}
-        Only one source covers him, so this is a projection rather than a consensus.
-        {% elif market.spread >= 15 %}
-        <strong>The sources disagree sharply on him</strong> — {{ market.spread }} places
-        apart at {{ market.position }}. Usually a sign of an injury, a depth-chart fight,
-        or a stale draft price.
-        {% elif market.spread >= 6 %}
-        Mild disagreement — {{ market.spread }} places apart at {{ market.position }}.
-        {% else %}
-        The sources broadly agree on him ({{ market.spread }} place{{ 's' if market.spread != 1 }} apart).
-        {% endif %}
-        Blended from {{ market.source_names | join(', ') }}.
-    </p>
 </div>
 {% endif %}
 
@@ -258,12 +244,6 @@ tfoot.totals-row td { border-top: 2px solid var(--bs-border-color); font-weight:
         </tbody>
     </table>
     </div>
-    <p class="text-muted small mb-3">
-        Points, starts and per-start averages cover {{ league.scoring_from }} onward —
-        the seasons Peyton Woods has been on Sleeper. Before that the league ran on
-        ESPN, which doesn't expose per-player scoring, so those years show roster and
-        draft history only.
-    </p>
     {% endif %}
 
     {% if league.drafts %}
@@ -411,7 +391,6 @@ tfoot.totals-row td { border-top: 2px solid var(--bs-border-color); font-weight:
 <!-- ── Past seasons (collapsible) ───────────────────────────────────────── -->
 {% if past %}
 <h2 class="h5 mb-2">Previous Seasons</h2>
-<p class="text-muted small mb-2">Click a season to see it game by game.</p>
 {% for p in past %}
 <div class="past-season-head" data-season="{{ p.season }}" data-bs-toggle="collapse"
      data-bs-target="#past-{{ p.season }}" role="button" aria-expanded="false">

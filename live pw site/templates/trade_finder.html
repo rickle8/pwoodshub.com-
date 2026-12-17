@@ -64,15 +64,6 @@
 
 {% block content %}
 <h1 class="mt-2 mb-1">Trade Finder</h1>
-<p class="text-muted small mb-3">
-    Every <strong>1-for-1</strong> and <strong>2-for-1</strong> between every pair of
-    teams, keeping only deals where <strong>both</strong> teams' best possible
-    starting lineup projects to score more. That happens when two teams have
-    opposite needs, like one team with three good tight ends and another with none.
-    Deals are also kept roughly even on trade value, so the other owner has a reason
-    to say yes. In a 2-for-1, the team getting the single best player has to pay
-    a little extra in total value.
-</p>
 
 <div class="owner-pick mb-3">
     <a href="{{ url_for('trade_finder_view', owner='all') }}"
@@ -93,12 +84,6 @@
 <h2 class="h5 mb-1">
     {% if owner %}🤝 Trades that help {{ owner }} and the other team{% else %}🤝 Best trades for both sides{% endif %}
 </h2>
-<p class="text-muted small mb-3">
-    Gains are projected points per week from the lineup each team could start,
-    with at least +{{ min_gain }} for both sides. Deals are sorted by the
-    <em>smaller</em> of the two gains, because the team that gains less is the one
-    you need to convince.
-</p>
 
 {% for d in found %}
 {{ deal_card(d) }}
@@ -113,22 +98,11 @@
 
 {% if owner and pitches %}
 <h2 class="h5 mt-4 mb-1">💬 Worth a pitch</h2>
-<p class="text-muted small mb-3">
-    Deals that help {{ owner }} and barely change the other team, fair on trade
-    value. They're a harder sell, but the other owner gives up almost nothing.
-</p>
 {% for d in pitches %}
 {{ deal_card(d) }}
 {% endfor %}
 {% endif %}
 
-<p class="text-muted small mt-3">
-    Based on rest-of-season projections and trade values blended from six sources
-    (Rotowire, ESPN, FantasyPros experts, FantasyCalc, KeepTradeCut and preseason ADP), refreshed every
-    hour (this list is {{ age_minutes }} min old). Injuries and depth-chart news
-    can make them out of date, so treat these as conversation starters and check
-    the details in the <a href="/analyzer">Trade Analyzer</a>.
-</p>
 {% endif %}
 
 <a href="/analyzer" class="btn btn-secondary mt-2">Trade Analyzer</a>
